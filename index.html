@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Voice Memo To Working Spec</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">FDE proof project</p>
+          <h1>Voice Memo To Working Spec</h1>
+        </div>
+        <div class="status-strip" aria-label="Current generated spec status">
+          <div>
+            <span class="metric" id="confidenceMetric">--</span>
+            <span>confidence</span>
+          </div>
+          <div>
+            <span class="metric" id="criteriaMetric">--</span>
+            <span>criteria</span>
+          </div>
+          <div>
+            <span class="metric" id="planMetric">--</span>
+            <span>plan steps</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="input-pane" aria-label="Memo input">
+          <div class="pane-header">
+            <div>
+              <p class="eyebrow">Source</p>
+              <h2>Messy memo</h2>
+            </div>
+            <button class="ghost" id="clearButton" type="button">Clear</button>
+          </div>
+
+          <label for="sampleSelect">Load a sample</label>
+          <select id="sampleSelect">
+            <option value="">Choose sample memo</option>
+          </select>
+
+          <label for="memoInput">Voice memo transcript</label>
+          <textarea id="memoInput" spellcheck="true"></textarea>
+
+          <div class="button-row">
+            <button id="generateButton" type="button">Generate spec</button>
+            <button class="secondary" id="copyMemoButton" type="button">Copy memo</button>
+          </div>
+
+          <div class="source-card">
+            <p class="eyebrow">What this proves</p>
+            <p>
+              Starts with ambiguity, extracts product shape, exposes assumptions,
+              and creates an implementation handoff without external APIs.
+            </p>
+          </div>
+        </aside>
+
+        <section class="output-pane" aria-label="Generated working spec">
+          <nav class="tabs" aria-label="Spec sections">
+            <button class="tab active" data-tab="brief" type="button">Brief</button>
+            <button class="tab" data-tab="criteria" type="button">Criteria</button>
+            <button class="tab" data-tab="plan" type="button">Plan</button>
+            <button class="tab" data-tab="scaffold" type="button">Scaffold</button>
+            <button class="tab" data-tab="export" type="button">Export</button>
+          </nav>
+
+          <section class="spec-grid" id="briefPanel" data-panel="brief">
+            <article class="brief-card wide">
+              <p class="eyebrow">Product brief</p>
+              <h2 id="specTitle">Waiting for memo</h2>
+              <p class="lede" id="oneLiner">Paste or load a sample memo, then generate a working spec.</p>
+              <dl class="brief-list">
+                <div>
+                  <dt>User</dt>
+                  <dd id="primaryUser">--</dd>
+                </div>
+                <div>
+                  <dt>Problem</dt>
+                  <dd id="problem">--</dd>
+                </div>
+                <div>
+                  <dt>Outcome</dt>
+                  <dd id="outcome">--</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="brief-card">
+              <p class="eyebrow">Role signal</p>
+              <div id="roleFit" class="stack"></div>
+            </article>
+
+            <article class="brief-card">
+              <p class="eyebrow">Capabilities</p>
+              <div id="capabilities" class="tag-cloud"></div>
+            </article>
+
+            <article class="brief-card wide">
+              <p class="eyebrow">Assumptions and risks</p>
+              <div class="two-column">
+                <ul id="assumptionsList"></ul>
+                <ul id="risksList"></ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="panel hidden" id="criteriaPanel" data-panel="criteria">
+            <div class="pane-header">
+              <div>
+                <p class="eyebrow">Definition of done</p>
+                <h2>Acceptance criteria</h2>
+              </div>
+            </div>
+            <ol class="check-list" id="criteriaList"></ol>
+          </section>
+
+          <section class="panel hidden" id="planPanel" data-panel="plan">
+            <div class="pane-header">
+              <div>
+                <p class="eyebrow">Build path</p>
+                <h2>Implementation plan</h2>
+              </div>
+            </div>
+            <ol class="timeline" id="implementationList"></ol>
+          </section>
+
+          <section class="panel hidden" id="scaffoldPanel" data-panel="scaffold">
+            <div class="pane-header">
+              <div>
+                <p class="eyebrow">Repo outline</p>
+                <h2>Scaffold</h2>
+              </div>
+            </div>
+            <pre id="scaffoldOutput"></pre>
+          </section>
+
+          <section class="panel hidden" id="exportPanel" data-panel="export">
+            <div class="pane-header">
+              <div>
+                <p class="eyebrow">Portable output</p>
+                <h2>Export</h2>
+              </div>
+              <div class="button-row compact">
+                <button class="secondary" id="copyMarkdownButton" type="button">Copy Markdown</button>
+                <button class="secondary" id="copyJsonButton" type="button">Copy JSON</button>
+              </div>
+            </div>
+            <textarea id="exportOutput" readonly></textarea>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

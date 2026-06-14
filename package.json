@@ -1,0 +1,23 @@
+{
+  "name": "voice-memo-to-working-spec",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A zero-dependency proof app that turns messy voice memo text into a product spec, acceptance criteria, implementation plan, and scaffold outline.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "parse": "node scripts/parse-memo.mjs data/sample-memos.json",
+    "parse:file": "node scripts/parse-memo.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "forward-deployed-engineering",
+    "applied-ai",
+    "product-spec",
+    "workflow-automation",
+    "voice-memo",
+    "ai-product-engineer"
+  ],
+  "author": "Riley Spiller",
+  "license": "MIT"
+}
